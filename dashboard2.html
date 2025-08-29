@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Dashboard</title>
+  <style>
+   
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      padding: 20px;
+      background: #1e90ff;
+      color: #fff;
+    }
+
+    .user-info p {
+      margin: 0;
+    }
+
+    .search-bar {
+      display: flex;
+      margin-top: 10px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 5px 0 0 5px;
+      outline: none;
+    }
+
+    .search-bar button {
+      padding: 8px 12px;
+      background: #fff;
+      color: #1e90ff;
+      border: none;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 20px;
+      background: #1e90ff;
+      color: #fff;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .hero button {
+      padding: 10px 20px;
+      background: #fff;
+      color: #1e90ff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .image-gallery {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background: #f0f8ff;
+      margin-top: 10px;
+    }
+
+    .image-gallery img {
+      width: 30%;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .recommendation, .recent-jobs {
+      padding: 20px;
+    }
+
+    .job-card {
+      background: #f0f8ff;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+
+    .job-card h4 {
+      margin: 0 0 5px;
+    }
+
+    .salary {
+      font-weight: bold;
+    }
+
+    .tags {
+      display: inline-block;
+      margin: 5px 5px 0 0;
+      padding: 5px 10px;
+      background: #1e90ff;
+      color: #fff;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      background: #1e90ff;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="user-info">
+        <p>Good Morning 👋</p>
+        <h2>Khaled mohamed</h2>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search for job or company">
+        <button>🔍</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p>See how you can find a job Easily!</p>
+        <button>Read More</button>
+      </div>
+    </section>
+ 
+    <section class="image-gallery">
+      <img src="image1.jpg" alt="App Screenshot 1">
+      <img src="image2.jpg" alt="App Screenshot 2">
+      <img src="image3.jpg" alt="App Screenshot 3">
+    </section>
+
+    <section class="recommendation">
+      <h3>Recommendation</h3>
+      <div class="job-card">
+        <h4>UX Designer & Developer</h4>
+        <p>Google LLC</p>
+        <p>California, United States</p>
+        <p class="salary">$10,000–$25,000/month</p>
+        <span class="tags">Full Time</span>
+        <span class="tags">Online</span>
+      </div>
+    </section>
+
+    <section class="recent-jobs">
+      <h3>Recent Jobs</h3>
+      
+      <div class="job-card">
+        <h4>HR Manager</h4>
+        <p>META LLC</p>
+        <p>California, United States</p>
+        <p class="salary">$8,000–$12,000/month</p>
+        <span class="tags">Full Time</span>
+      </div>
+    </section>
+
+
+<footer class="footer">
+      <button>🏠 Home</button>
+      <button>📄 Applications</button>
+    <a href="Reports page.html"> <button>📊 Reports</button></a> 
+      <button>👤 Profile</button>
+    </footer>
+  </div>
+  <script>
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log("Dashboard loaded successfully!");
+    });
+  </script>
+</body>
+</html>

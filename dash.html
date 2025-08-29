@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5fa;
+            color: #333;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1.5fr;
+            height: 100vh;
+            gap: 10px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar .logo h2 {
+            color: #2746d1;
+            font-size: 24px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar nav ul li {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar nav ul li:hover {
+            background: #2746d1;
+            color: #fff;
+        }
+
+        .sidebar nav ul li i {
+            margin-right: 10px;
+        }
+
+        .sidebar .upgrade button {
+            background: #2746d1;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .sidebar .upgrade button:hover {
+            background: #2746d1;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px;
+        }
+
+        main header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        main header input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin-bottom: 10px;
+            color: #2746d1;
+        }
+
+        .charts {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .chart {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Profile Sidebar */
+        .profile {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-card {
+    text-align: center;
+    width: 100%;
+}
+
+.profile-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid #2746d1; /* لإضافة إطار بنفس اللون الأساسي */
+    margin-bottom: 10px;
+}
+
+.profile-card h3 {
+    font-size: 18px;
+    color: #2746d1;
+    margin-bottom: 5px;
+}
+
+.profile-card p {
+    font-size: 14px;
+    color: #666;
+}
+
+.profile-card .location {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.profile-card .location i {
+    color: #1b419a;
+}
+
+.jobs-posted {
+    width: 100%;
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jobs-posted .job {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    font-size: 14px;
+    font-weight: bold;
+    color: #6a1b9a;
+}
+
+.jobs-posted .job i {
+    color: #6a1b9a;
+}
+
+.reminders {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.reminders h4 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.reminders ul {
+    list-style: none;
+    padding: 0;
+}
+
+.reminders ul li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #666;
+    border-left: 3px solid #6a1b9a;
+    padding-left: 10px;
+    gap: 10px;
+}
+
+.reminders ul li i {
+    color: #6a1b9a;
+    font-size: 16px;
+}
+
+.reminders ul li:hover {
+    color: #6a1b9a;
+    background: #f9f9f9;
+    border-left: 3px solid #53137a;
+}
+.stats-card {
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .container1 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+        .stats-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.jpg" alt="">
+               
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="dash.html" style="text-decoration: none; color: black;">Dashboard</a></li>  
+
+                  <li><a href="dashboard2.html" style="text-decoration: none; color: black;">Jobs</a></li>  
+                  <li><a href="Reports page.html" style="text-decoration: none; color: black;">Reports</a></li>  
+
+                  <li><a href="statics.html" style="text-decoration: none; color: black;">statistics</a></li>  
+                   
+                    <li>Logout</li>
+                </ul>
+            </nav>
+            <div class="upgrade">
+                <button>Upgrade to Premium</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <header>
+                <h1>Dashboard</h1>
+                <input type="search" placeholder="Search...">
+            </header>
+            <section class="stats">
+                <div class="stat-card">Total Applications: 5672
+                <img src="70.jpg" alt="" style="width: 150px; height: 150px;">
+
+                </div>
+                <div class="stat-card">Shortlisted Candidates: 3045
+                <img src="57.jpg" alt="" style="width: 150px; height: 150px;">
+
+                </div>
+                <div class="stat-card">Rejected Candidates: 1055
+                <img src="14.jpg" alt="" style="width: 150px; height: 150px;">
+
+                </div>
+            </section>
+            <section class="charts">
+                <div class="chart">Statistics of Active Applications
+                <img src="photo_3_2024-12-22_23-34-36.jpg" alt="" style="width: 350px; height: 190px;">
+
+                </div>
+                <div class="chart">Applications Received Time
+                    <img src="photo_4_2024-12-22_23-34-36.jpg" alt="" style="width: 350px; height: 190px;">
+
+                </div>
+                <div class="container1">
+                    <h2>Messages Sent </h2>
+                    <div class="stats-card">
+                        <h3>Messages Sent</h3>
+                        <div class="value">150</div>
+                       
+                    </div>
+                </div>
+                <div class="container1">
+                    <h2>Available Jobs</h2>
+                    <div class="stats-card">
+                        <h3>Available Jobs</h3>
+                        <div class="value">35</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Profile Sidebar -->
+        <aside class="profile">
+            <div class="profile-card">
+                <img src="l1.jpg" alt="Profile Picture">
+
+<h3>Khaled mohamed</h3>
+                <p>HR Manager
+                </p>
+            </div>
+            <div class="reminders">
+                <h4>Reminders</h4>
+                <ul>
+                    <li>Your subscription expires today.</li>
+                    <li>There are 4 new applications for iOS Developer Post.</li>
+                    <li>You have closed the job post for Design Lead.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        console.log('Dashboard Loaded');
+    </script>
+</body>
+</html>
